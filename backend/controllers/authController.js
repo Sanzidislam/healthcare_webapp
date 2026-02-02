@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 
 const register = async (req, res) => {
     try {
-        const { name, email, password, phone, role, ...otherDetails } = req.body;
+        const { name, email, password, phone, role } = req.body;
 
         // Basic validation
         if (!name || !email || !password || !phone) {
@@ -31,21 +31,16 @@ const register = async (req, res) => {
             isVerified
         });
 
-        // Create profile based on role
+        // Create minimal profile based on role
         if (userRole === 'patient') {
             await Patient.create({
-                userId: user.id,
-                dateOfBirth: otherDetails.dateOfBirth,
-                bloodGroup: otherDetails.bloodGroup,
-                gender: otherDetails.gender,
-                address: otherDetails.address
+                userId: user.id
+                // All other fields will be null initially
             });
         } else if (userRole === 'doctor') {
             await Doctor.create({
-                userId: user.id,
-                specialization: otherDetails.specialization,
-                consultationFees: otherDetails.consultationFees,
-                availability: otherDetails.availability
+                userId: user.id
+                // All other fields will be null initially
             });
         }
 
@@ -91,6 +86,7 @@ const login = async (req, res) => {
                 id: user.id,
                 name: user.name,
                 email: user.email,
+                phone: user.phone,
                 role: user.role
             }
         });

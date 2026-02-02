@@ -17,7 +17,15 @@ module.exports = (sequelize, DataTypes) => {
         dateOfBirth: DataTypes.DATEONLY,
         bloodGroup: DataTypes.STRING,
         gender: DataTypes.STRING,
-        address: DataTypes.TEXT
+        address: DataTypes.TEXT,
+        occupation: DataTypes.STRING,
+        emergencyPhone: DataTypes.STRING,
+        height: DataTypes.FLOAT, // in cm
+        weight: DataTypes.FLOAT, // in kg
+        allergies: DataTypes.TEXT,
+        currentMedications: DataTypes.TEXT,
+        familyHistory: DataTypes.TEXT,
+        pastMedicalHistory: DataTypes.TEXT
     }, {
         sequelize,
         modelName: 'Patient',

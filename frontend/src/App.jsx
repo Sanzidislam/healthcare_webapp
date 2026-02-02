@@ -3,7 +3,9 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import PrivateRoute from './components/PrivateRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import CompleteProfile from './pages/CompleteProfile';
 import PatientDashboard from './pages/PatientDashboard';
+import PatientProfile from './pages/PatientProfile';
 import DoctorDashboard from './pages/DoctorDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import FindDoctors from './pages/FindDoctors';
@@ -34,6 +36,7 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/complete-profile" element={<CompleteProfile />} />
 
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -43,6 +46,7 @@ function App() {
           {/* Patient Routes */}
           <Route element={<PrivateRoute roles={['patient']} />}>
             <Route path="/patient/dashboard" element={<PatientDashboard />} />
+            <Route path="/patient/profile" element={<PatientProfile />} />
             <Route path="/patient/find-doctor" element={<FindDoctors />} />
             <Route path="/patient/book/:id" element={<BookAppointment />} />
           </Route>

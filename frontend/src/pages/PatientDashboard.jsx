@@ -46,6 +46,12 @@ const PatientDashboard = () => {
                         <p><strong>Phone:</strong> {user.phone}</p>
                         <p><strong>DOB:</strong> {profile.dateOfBirth}</p>
                         <p><strong>Blood Group:</strong> {profile.bloodGroup}</p>
+                        <a
+                            href="/patient/profile"
+                            className="inline-block mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                        >
+                            View Full Profile
+                        </a>
                     </div>
 
                     {/* Action Section */}

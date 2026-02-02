@@ -46,7 +46,16 @@ export const AuthProvider = ({ children }) => {
     const register = async (userData) => {
         try {
             const res = await axios.post(`${API_URL}/auth/register`, userData);
-            return { success: true, message: res.data.message };
+
+            // After successful registration, automatically log in the user
+            const loginResult = await login(userData.email, userData.password);
+
+            if (loginResult.success) {
+                return { success: true, message: res.data.message };
+            } else {
+                // Registration succeeded but login failed - still count as success
+                return { success: true, message: 'Registration successful. Please login.' };
+            }
         } catch (error) {
             return { success: false, message: error.response?.data?.message || 'Registration failed' };
         }

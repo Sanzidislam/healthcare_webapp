@@ -18,7 +18,22 @@ const getProfile = async (req, res) => {
 
 const updateProfile = async (req, res) => {
     try {
-        const { dateOfBirth, bloodGroup, gender, address, name, phone } = req.body;
+        const {
+            dateOfBirth,
+            bloodGroup,
+            gender,
+            address,
+            occupation,
+            emergencyPhone,
+            height,
+            weight,
+            allergies,
+            currentMedications,
+            familyHistory,
+            pastMedicalHistory,
+            name,
+            phone
+        } = req.body;
 
         const patient = await Patient.findOne({ where: { userId: req.user.id } });
         if (!patient) {
@@ -26,7 +41,20 @@ const updateProfile = async (req, res) => {
         }
 
         // Update Patient details
-        await patient.update({ dateOfBirth, bloodGroup, gender, address });
+        await patient.update({
+            dateOfBirth,
+            bloodGroup,
+            gender,
+            address,
+            occupation,
+            emergencyPhone,
+            height,
+            weight,
+            allergies,
+            currentMedications,
+            familyHistory,
+            pastMedicalHistory
+        });
 
         // Update User details (common fields)
         if (name || phone) {
